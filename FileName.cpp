@@ -36,6 +36,13 @@ Command Query(std::string& Input) {
 		cmd.Y = std::stoll(Input.substr(Y+2,End-Y-2));
 	}
 
+	std::size_t Z = Input.find_first_of("Value=");
+	
+	if (Z != Input.npos) {
+		std::size_t End = Input.find_first_of("\n",Z);
+		cmd.Value = Input.substr(Z+6,End-Z-6);
+	}
+	
 	return cmd;
 }
 
